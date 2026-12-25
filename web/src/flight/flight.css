@@ -1,0 +1,638 @@
+.flight {
+  --bar: 64px;
+  --side: 340px;
+  --edge: #416d3c;
+  font: 20px/1.1 var(--display);
+  color: var(--phosphor);
+}
+.flight #map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.flight header,
+.flight footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bar);
+  z-index: 4;
+  background: #061009;
+  white-space: nowrap;
+}
+.flight header {
+  top: 0;
+  border-bottom: 2px solid var(--edge);
+}
+.flight footer {
+  bottom: 0;
+  border-top: 2px solid var(--edge);
+}
+.flight strong {
+  font: 32px/1 var(--display);
+  color: var(--bright);
+  letter-spacing: 1px;
+}
+.flight button,
+.flight select,
+.flight input[type='number'] {
+  min-height: 44px;
+  padding: 0 12px;
+  background: #071609;
+  color: var(--phosphor);
+  border: 2px solid var(--edge);
+  font: 22px/1 var(--display);
+  border-radius: 0;
+}
+.flight select {
+  cursor: pointer;
+  padding-right: 4px;
+}
+.flight button:hover,
+.flight select:hover,
+.flight input:focus {
+  border-color: var(--phosphor);
+}
+.flight button.lit,
+.flight button[aria-pressed='true'] {
+  background: var(--phosphor);
+  color: var(--screen-black);
+  border-color: var(--phosphor);
+  text-shadow: none;
+}
+.flight button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.flight #brief {
+  border-color: transparent;
+  background: transparent;
+  color: var(--bright);
+}
+.flight #brief:hover {
+  border-color: var(--edge);
+}
+.flight #fuel {
+  margin-right: auto;
+  font-size: 24px;
+  color: var(--bright);
+}
+.flight #elapsed {
+  flex: 1;
+  text-align: center;
+  font-size: 28px;
+}
+.flight #play {
+  min-width: 94px;
+}
+.flight footer button {
+  min-width: 46px;
+}
+.flight #mission,
+.flight #options,
+.flight #inspector {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: var(--bar);
+  width: var(--side);
+  max-height: calc(100% - 2 * var(--bar));
+  overflow: auto;
+  scrollbar-color: var(--edge) var(--screen-black);
+  background: #071409fa;
+  border-left: 2px solid var(--edge);
+  padding: 16px;
+}
+.flight #mission {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 4%;
+  width: 360px;
+  padding: 22px;
+  border: 2px solid #77ba64;
+  box-shadow: 0 0 25px #2558274d;
+}
+.flight .stripe {
+  font-size: 18px;
+  color: #92d77c;
+  letter-spacing: 2px;
+}
+.flight h2 {
+  margin: 8px 0 14px;
+  font: 42px/1 var(--display);
+  color: var(--bright);
+}
+.flight h3 {
+  margin: 17px 0 6px;
+  font: 22px/1 var(--display);
+  color: var(--bright);
+}
+.flight p {
+  margin: 14px 0;
+  line-height: 1.15;
+}
+.flight #begin {
+  width: 100%;
+  margin-top: 16px;
+}
+.flight #options {
+  z-index: 5;
+  right: 12px;
+  border: 2px solid var(--edge);
+  display: grid;
+  gap: 8px;
+  width: 276px;
+}
+.flight label,
+.flight .row,
+.flight .primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 6px 0;
+}
+.flight #options label {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 2px;
+}
+.flight input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--phosphor);
+}
+.flight #inspector {
+  bottom: var(--bar);
+}
+.flight nav,
+.flight .actions,
+.flight #nodes {
+  display: flex;
+  gap: 6px;
+}
+.flight nav button,
+.flight .actions button,
+.flight #nodes button {
+  padding: 0 6px;
+  flex: 1;
+  font-size: 20px;
+}
+.flight #close {
+  flex: 0 0 34px;
+}
+.flight .primary {
+  margin: 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--edge);
+  color: var(--bright);
+}
+.flight .primary span,
+.flight small {
+  color: #83bf70;
+  font-size: 18px;
+}
+.flight small {
+  display: block;
+  margin-top: 12px;
+}
+.flight .row {
+  margin: 0;
+  min-height: 29px;
+  border-bottom: 1px solid #254728;
+  font-size: 19px;
+}
+.flight .row b {
+  font-weight: 400;
+  color: var(--bright);
+  text-align: right;
+  font-size: 21px;
+}
+.flight .danger,
+.flight .danger b {
+  color: #ff857e;
+}
+.flight #balance,
+.flight #approach {
+  margin-top: 12px;
+}
+.flight #node-status {
+  margin-top: 10px;
+  color: var(--bright);
+}
+.flight input[type='number'] {
+  width: 135px;
+  text-align: right;
+  min-height: 36px;
+  padding: 0 6px;
+  appearance: textfield;
+}
+.flight input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.flight #notice,
+.flight #countdown {
+  position: absolute;
+  left: var(--mid, 50%);
+  transform: translateX(-50%);
+  top: 72px;
+  z-index: 2;
+  background: #051209eb;
+  border: 2px solid var(--edge);
+  padding: 6px 12px;
+  text-align: center;
+}
+.flight #notice {
+  pointer-events: none;
+}
+.flight #countdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  top: auto;
+  bottom: 72px;
+  white-space: nowrap;
+}
+.flight #crt-boot span,
+.flight #crt-boot b {
+  animation: line-in 0.1s var(--delay) both;
+}
+@keyframes line-in {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+@media (max-width: 1050px) {
+  .flight header,
+  .flight footer {
+    gap: 5px;
+    padding: 0 7px;
+  }
+  .flight header strong {
+    display: none;
+  }
+  .flight header button,
+  .flight header select {
+    padding: 0 7px;
+    font-size: 20px;
+  }
+  .flight #mission {
+    right: 12px;
+    width: 326px;
+    padding: 16px;
+  }
+}
+@media (max-width: 790px) {
+  .flight #brief span {
+    display: none;
+  }
+  .flight #inspector,
+  .flight #mission {
+    top: auto;
+    transform: none;
+    bottom: var(--bar);
+    width: 100%;
+    right: 0;
+    max-height: 44%;
+    border: 0;
+    border-top: 2px solid var(--edge);
+    padding: 12px;
+  }
+  .flight #mission {
+    max-height: 48%;
+  }
+  .flight #notice {
+    white-space: normal;
+    width: max-content;
+    max-width: 94%;
+  }
+  .flight #countdown {
+    bottom: calc(72px + var(--lower, 0px));
+  }
+  .flight #in,
+  .flight #out {
+    display: none;
+  }
+  .flight h2 {
+    font-size: 32px;
+    margin: 4px 0;
+  }
+  .flight p {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 560px) {
+  .flight header,
+  .flight footer {
+    gap: 3px;
+    padding: 0 3px;
+  }
+  .flight header button,
+  .flight header select,
+  .flight footer button,
+  .flight footer select {
+    padding: 0 3px;
+    min-width: 0;
+    font-size: 17px;
+  }
+  .flight #mode {
+    width: 68px;
+  }
+  .flight #fuel {
+    font-size: 17px;
+    white-space: normal;
+  }
+  .flight #elapsed {
+    font-size: 19px;
+    letter-spacing: 0;
+  }
+  .flight #play {
+    min-width: 50px;
+  }
+  .flight footer button {
+    min-width: 27px;
+  }
+  .flight #countdown {
+    font-size: 19px;
+    padding: 3px;
+  }
+}
+@media (max-width: 370px) {
+  .flight header button,
+  .flight header select {
+    font-size: 16px;
+    padding: 0 2px;
+  }
+  .flight #mode {
+    width: 58px;
+  }
+}
+
+.flight #entry-alert {
+  border-block: 1px dashed var(--edge);
+  padding: 6px 0 10px;
+  margin-bottom: 10px;
+}
+.flight #entry-alert small {
+  margin: 6px 0 0;
+}
+.flight #chute {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.flight #manifest {
+  width: 100%;
+  margin-top: 8px;
+}
+.flight .assignment {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 6px 2px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--edge);
+  background: transparent;
+}
+.flight .assignment:disabled {
+  opacity: 1;
+  color: #88ae7b;
+}
+.flight .assignment small {
+  margin: 2px 0 0;
+  font-size: 17px;
+}
+.flight .assignment span:last-child {
+  text-align: right;
+  font-size: 17px;
+}
+.flight .assignment:enabled:hover,
+.flight .assignment:focus-visible {
+  background: #162c16;
+}
+.flight #hud {
+  position: absolute;
+  top: calc(var(--bar) + 6px);
+  left: var(--mid);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 96%;
+  text-align: center;
+  background: #051209e0;
+  padding: 3px 8px;
+  color: var(--bright);
+  pointer-events: none;
+}
+.flight #notice {
+  top: calc(var(--bar) + 44px);
+}
+.flight #mission h2 {
+  text-transform: uppercase;
+  font-size: 36px;
+}
+.flight #mission h3 {
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .flight #hud {
+    font-size: 17px;
+  }
+  .flight #mission h2 {
+    font-size: 30px;
+  }
+}
+.flight details {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.flight summary {
+  cursor: pointer;
+}
+.flight #assist {
+  width: 100%;
+  margin-top: 8px;
+}
+.flight #notice {
+  width: max-content;
+  max-width: min(92%, 430px);
+}
+.flight .mission-actions {
+  position: sticky;
+  bottom: -22px;
+  background: #071409;
+  display: flex;
+  gap: 8px;
+  padding: 10px 0;
+}
+.flight #mission .mission-actions button {
+  margin: 0;
+  flex: 1;
+  padding: 0 4px;
+  font-size: 20px;
+}
+.flight #mission:has(#begin[hidden]) .mission-actions,
+.flight:not(.selecting) #progress,
+.flight.selecting :is(#brief, #fuel),
+.flight.panel-open :is(#place, #inspect, #retry, #follow) {
+  display: none;
+}
+.flight #progress {
+  margin-right: auto;
+}
+.flight #options {
+  max-height: calc(100% - var(--bar) * 2);
+}
+.flight #mission h2 {
+  margin: 0 0 12px;
+}
+@media (max-width: 1050px) {
+  .flight .mission-actions {
+    bottom: -16px;
+  }
+}
+@media (max-width: 790px) {
+  .flight .mission-actions {
+    bottom: -12px;
+  }
+  .flight #mission {
+    max-height: 52%;
+  }
+}
+.flight #mission:focus {
+  outline: none;
+}
+.flight #brief:disabled {
+  opacity: 1;
+}
+.flight #status-line {
+  display: none;
+}
+.flight.panel-open footer :is(#play, #rate, #faster, #slower, #elapsed) {
+  display: none;
+}
+.flight.panel-open footer #status-line {
+  display: block;
+  margin-right: auto;
+  font-size: 18px;
+  color: #92d77c;
+  white-space: normal;
+}
+.flight.panel-open:not(.selecting) footer #status-line {
+  display: none;
+}
+.flight.panel-open:not(.selecting) footer #elapsed {
+  display: block;
+  text-align: left;
+}
+.flight .mission-actions button {
+  min-width: 0;
+}
+
+.flight .mission-actions {
+  border-top: 1px solid var(--edge);
+}
+.flight #report {
+  padding-bottom: 8px;
+}
+.flight #mission {
+  scroll-padding-bottom: 80px;
+}
+.flight #mission .row {
+  padding-block: 2px;
+}
+.flight #mission .assignment:disabled small {
+  color: #88ae7b;
+}
+.flight #mission .assignment:hover:disabled {
+  border-color: transparent;
+  border-bottom-color: var(--edge);
+}
+.flight #inspector nav {
+  position: sticky;
+  top: -16px;
+  z-index: 1;
+  background: #071409;
+  padding-block: 5px;
+}
+.flight #notice {
+  max-width: min(calc(2 * var(--mid) - 18px), 430px);
+}
+@media (max-width: 790px) {
+  .flight #inspector nav {
+    top: -12px;
+  }
+}
+@media (max-width: 390px) {
+  .flight #rate {
+    max-width: 72px;
+  }
+  .flight #mission .mission-actions button {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 790px) {
+  .flight #mission .assignment {
+    padding-block: 3px;
+  }
+  .flight #mission .assignment small {
+    margin-top: 0;
+  }
+}
+.flight #next-step {
+  border: 1px solid var(--edge);
+  padding: 8px;
+  margin: 8px 0;
+  color: var(--bright);
+  line-height: 1.25;
+}
+.flight #quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+  border-block: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.flight #quick-actions button {
+  min-height: 38px;
+}
+.flight #quick-actions small {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 16px;
+}
+.flight .quick-rate {
+  grid-column: 1/-1;
+  justify-content: flex-start;
+}
+.flight .quick-rate select {
+  margin-left: auto;
+  min-width: 100px;
+}
+.flight #quick-actions .quick-rate select {
+  min-height: 36px;
+}
+.flight #hud {
+  font-size: 19px;
+  border: 1px solid var(--edge);
+}
+.flight #node-status {
+  padding: 6px;
+  border: 1px solid var(--edge);
+  margin-bottom: 6px;
+}

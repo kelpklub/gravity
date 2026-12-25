@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T08:04:15Z",
+  "title": "Design System: OrbitSim Ground Station",
+  "extensions": {
+    "colorMeta": {
+      "housing": {
+        "role": "neutral",
+        "displayName": "Housing Carbon",
+        "canonical": "#090e10",
+        "tonalRamp": [
+          "#06090a",
+          "#090e10",
+          "#111819",
+          "#202929",
+          "#38413e",
+          "#59635d",
+          "#828b81",
+          "#e4eadc"
+        ]
+      },
+      "display": {
+        "role": "neutral",
+        "displayName": "Display Green-Black",
+        "canonical": "#101b18",
+        "tonalRamp": [
+          "#080d0c",
+          "#101b18",
+          "#1b2b24",
+          "#2b4131",
+          "#405c42",
+          "#5f7953",
+          "#8ba274",
+          "#dce7d2"
+        ]
+      },
+      "phosphor": {
+        "role": "primary",
+        "displayName": "Reference Phosphor",
+        "canonical": "#a8f078",
+        "tonalRamp": [
+          "#111b0c",
+          "#253a17",
+          "#405f25",
+          "#5f8637",
+          "#7cad4c",
+          "#a8f078",
+          "#c6ff9e",
+          "#e7ffd2"
+        ]
+      },
+      "phosphor-dim": {
+        "role": "primary",
+        "displayName": "Dim Phosphor",
+        "canonical": "#547e60",
+        "tonalRamp": [
+          "#101a13",
+          "#1d3122",
+          "#2d4a34",
+          "#3e6447",
+          "#547e60",
+          "#759f80",
+          "#9fc1a5",
+          "#dceddf"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Warning Amber",
+        "canonical": "#ffba64",
+        "tonalRamp": [
+          "#28180a",
+          "#4e2e0f",
+          "#784817",
+          "#a76422",
+          "#d28235",
+          "#ffba64",
+          "#ffd095",
+          "#ffe8ca"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal Cyan",
+        "canonical": "#72d9db",
+        "tonalRamp": [
+          "#102526",
+          "#19494b",
+          "#21696b",
+          "#338d8e",
+          "#50b4b6",
+          "#72d9db",
+          "#a4eff0",
+          "#dafbfb"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "canonical": "#ff594d",
+        "tonalRamp": [
+          "#2b0c09",
+          "#55130f",
+          "#801e18",
+          "#ad2b22",
+          "#dc3e32",
+          "#ff594d",
+          "#ff8a81",
+          "#ffd5d1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey-Green",
+        "canonical": "#788a81",
+        "tonalRamp": [
+          "#141816",
+          "#28302b",
+          "#414c44",
+          "#5b695f",
+          "#788a81",
+          "#9eafa4",
+          "#c3d0c6",
+          "#e9f0eb"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid Olive",
+        "canonical": "#263b30",
+        "tonalRamp": [
+          "#0b100d",
+          "#151f19",
+          "#263b30",
+          "#3b5345",
+          "#54715e",
+          "#72907b",
+          "#9db8a3",
+          "#dce8dd"
+        ]
+      },
+      "warm": {
+        "role": "neutral",
+        "displayName": "Warm Instrument White",
+        "canonical": "#e4eadc",
+        "tonalRamp": [
+          "#151714",
+          "#30332d",
+          "#52564c",
+          "#777c70",
+          "#a2a89b",
+          "#c4cbbd",
+          "#e4eadc",
+          "#f5f7f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Station Display",
+        "purpose": "Large numeric model time."
+      },
+      "title": {
+        "displayName": "Station Title",
+        "purpose": "Equipment identity and target names."
+      },
+      "body": {
+        "displayName": "Station Body",
+        "purpose": "Interface prose."
+      },
+      "label": {
+        "displayName": "Instrument Label",
+        "purpose": "Calibration and telemetry metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chassis",
+        "value": "0 5px 12px #0007",
+        "purpose": "Separate the upper chassis from the plotting surface."
+      },
+      {
+        "name": "instrument-rack",
+        "value": "0 8px 18px #0006",
+        "purpose": "Seat the telemetry rack above the plot."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-feedback",
+        "value": "120ms ease",
+        "purpose": "Brief button hover and press response."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1050px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hardware Button",
+      "kind": "button",
+      "refersTo": "hardware-button",
+      "description": "A square physical transport or state control.",
+      "html": "<button class=\"ds-hardware-button\">HOLD</button>",
+      "css": ".ds-hardware-button{height:34px;padding:0 13px;border:1px solid #547e60;border-radius:0;background:#17241c;color:#a8f078;font:10px StationMono,\"Noto Sans Mono\",monospace;letter-spacing:.09em;box-shadow:inset 0 1px #ffffff0b,0 2px 0 #030605;cursor:pointer;transition:background 120ms ease,border-color 120ms ease,transform 80ms ease,box-shadow 80ms ease}.ds-hardware-button:hover{border-color:#a8f078;background:#1c2d24}.ds-hardware-button:focus-visible{outline:2px solid #ffba64;outline-offset:2px}.ds-hardware-button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #000a}"
+    },
+    {
+      "name": "Scenario Select",
+      "kind": "input",
+      "refersTo": "scenario-select",
+      "description": "Choose a preset from the station scenario bank.",
+      "html": "<select class=\"ds-scenario-select\"><option>JUPITER ACQUISITION</option></select>",
+      "css": ".ds-scenario-select{height:34px;min-width:185px;padding:0 9px;border:1px solid #435a4b;border-radius:0;background:#101b18;color:#a8f078;font:11px StationMono,\"Noto Sans Mono\",monospace}.ds-scenario-select:focus-visible{outline:2px solid #ffba64;outline-offset:2px}"
+    },
+    {
+      "name": "Instrument Panel",
+      "kind": "card",
+      "refersTo": "instrument-panel",
+      "description": "A framed telemetry module with a labeled readout.",
+      "html": "<section class=\"ds-instrument-panel\"><h2>ACTIVE TARGET</h2><strong>EARTH</strong></section>",
+      "css": ".ds-instrument-panel{padding:12px 13px;border:1px solid #45584a;border-radius:0;background:#101b18;color:#e4eadc}.ds-instrument-panel h2{margin:0 0 10px;color:#547e60;font:10px StationMono,\"Noto Sans Mono\",monospace;letter-spacing:.11em}.ds-instrument-panel strong{font:18px StationMono,\"Noto Sans Mono\",monospace}"
+    },
+    {
+      "name": "Tracking Card",
+      "kind": "custom",
+      "refersTo": "instrument-panel",
+      "description": "A selectable tracked-body row with signal indicator and mass.",
+      "html": "<button class=\"ds-tracking-card\"><i></i><strong>EARTH</strong><small>1.00 M</small></button>",
+      "css": ".ds-tracking-card{width:100%;min-height:31px;display:grid;grid-template-columns:8px 1fr auto;gap:9px;align-items:center;padding:5px 7px;border:1px solid transparent;border-bottom-color:#27392e;border-radius:0;background:transparent;color:#d7dfd3;text-align:left;cursor:pointer}.ds-tracking-card i{width:7px;height:7px;background:#a8f078}.ds-tracking-card strong,.ds-tracking-card small{font:10px StationMono,\"Noto Sans Mono\",monospace}.ds-tracking-card:hover{background:#17241d}.ds-tracking-card:focus-visible{outline:2px solid #ffba64;outline-offset:2px}.ds-tracking-card[aria-pressed=true]{border-color:#4b6b50;background:#16231b}"
+    },
+    {
+      "name": "Stepped Rate Control",
+      "kind": "custom",
+      "refersTo": "hardware-button",
+      "description": "A segmented discrete time-multiplier selector.",
+      "html": "<div class=\"ds-rate-steps\"><button aria-pressed=\"true\">1X</button><button aria-pressed=\"false\">2X</button></div>",
+      "css": ".ds-rate-steps{display:flex;border:1px solid #46594b;border-radius:0}.ds-rate-steps button{flex:1;min-height:34px;padding:0 9px;border:0;border-right:1px solid #46594b;border-radius:0;background:#111a16;color:#819487;font:11px StationMono,\"Noto Sans Mono\",monospace}.ds-rate-steps button:last-child{border-right:0}.ds-rate-steps button:hover{background:#1c2d24}.ds-rate-steps button:focus-visible{outline:2px solid #ffba64;outline-offset:2px}.ds-rate-steps button[aria-pressed=true]{background:#a8f078;color:#111a12}"
+    },
+    {
+      "name": "Scope Tool",
+      "kind": "button",
+      "refersTo": "hardware-button",
+      "description": "A compact SVG instrument action attached to the plot.",
+      "html": "<button class=\"ds-scope-tool\" aria-label=\"Pan plot\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v18M3 12h18\"/></svg></button>",
+      "css": ".ds-scope-tool{width:43px;height:39px;display:grid;place-items:center;border:1px solid transparent;border-radius:0;background:transparent;color:#788a81;cursor:pointer}.ds-scope-tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}.ds-scope-tool:hover{border-color:#547e60;background:#17241d;color:#e4eadc}.ds-scope-tool:focus-visible{outline:2px solid #ffba64;outline-offset:2px}.ds-scope-tool[aria-pressed=true]{border-color:#547e60;color:#a8f078}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gravitational Receiver",
+    "overview": "OrbitSim reads like a physical station tuned to orbital motion. A dark receiver housing frames a phosphor plotting display, with compact reference labels, calibration marks, and deliberate signal colors that separate the live track from predictions and detections.\n\nThe surface favors precise, inspectable readouts and square mechanical controls. The canvas carries the motion; the surrounding rack explains the selected target and the state of the forecast. Keep ornament attached to measurement, control, or station identity.",
+    "keyCharacteristics": [
+      "Carbon housing around a deep green-black plotting surface.",
+      "Phosphor, amber, cyan, and red communicate distinct signal states.",
+      "Tight monospaced labels and numerals carry instrument information.",
+      "Hard-edged panels and controls use borders for structure."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Color Rule",
+        "body": "Green identifies the selected reference; amber marks forecast or warning; cyan marks secondary signals; red marks impact. Do not reuse these colors decoratively.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use the established signal color roles when communicating state.",
+      "Do keep instrument corners square and structure modules with thin borders.",
+      "Do reserve the warm white for important readouts and body identification."
+    ],
+    "donts": [
+      "Don't use signal colors as undifferentiated decoration.",
+      "Don't add rounded cards, translucent glass surfaces, or ambient glow as a general panel treatment.",
+      "Don't add decorative controls that have no working interaction."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "4ea4a0bd85189478cbf144df1fa3aff1001e12b3835843cc9e30cfc5df86f0ea"
+  }
+}

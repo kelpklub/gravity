@@ -1,0 +1,1 @@
+{ "compilerOptions": { "target": "ESNext", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "skipLibCheck": true, "lib": ["ESNext", "DOM"], "allowImportingTsExtensions": true }, "include": ["web/src/**/*.ts"] }
